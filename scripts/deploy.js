@@ -2,8 +2,23 @@ import hre from "hardhat";
 
 async function main() {
   const { ethers } = await hre.network.create();
-  const claimAmount = ethers.parseEther(process.env.CLAIM_AMOUNT_ETH || "0.001");
-  const cooldown = Number(process.env.COOLDOWN_SECONDS || 86400);
+  const claimAmountInput = process.env.CLAIM_AMOUNT_ETH || "0.001";
+  const cooldownInput = process.env.COOLDOWN_SECONDS || "86400";
+  if (!/^\d+(\.\d+)?$/.test(claimAmountInput) || Number(claimAmountInput) <= 0) {
+    throw new Error("CLAIM_AMOUNT_ETH must be a positive decimal amount.");
+  }
+  if (!/^\d+$/.test(cooldownInput)) {
+    throw new Error("COOLDOWN_SECONDS must be a positive integer.");
+  }
+  const cooldown = Number(cooldownInput);
+  if (!Number.isSafeInteger(cooldown) || cooldown <= 0) {
+    throw new Error("COOLDOWN_SECONDS must be a positive safe integer.");
+  }
+
+  const claimAmount = ethers.parseEther(claimAmountInput);
+  if (claimAmount <= 0n) {
+    throw new Error("CLAIM_AMOUNT_ETH is below the smallest supported unit.");
+  }
   const Factory = await ethers.getContractFactory("TestnetFaucet");
   const faucet = await Factory.deploy(claimAmount, cooldown);
   await faucet.waitForDeployment();
