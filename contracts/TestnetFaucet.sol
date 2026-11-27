@@ -17,6 +17,8 @@ contract TestnetFaucet {
     }
 
     constructor(uint256 initialClaimAmount, uint256 initialCooldown) {
+        require(initialClaimAmount > 0, "claim amount is zero");
+        require(initialCooldown > 0, "cooldown is zero");
         owner = msg.sender;
         claimAmount = initialClaimAmount;
         cooldown = initialCooldown;
@@ -37,6 +39,7 @@ contract TestnetFaucet {
 
     function setSettings(uint256 nextClaimAmount, uint256 nextCooldown) external onlyOwner {
         require(nextClaimAmount > 0, "claim amount is zero");
+        require(nextCooldown > 0, "cooldown is zero");
         claimAmount = nextClaimAmount;
         cooldown = nextCooldown;
         emit SettingsUpdated(nextClaimAmount, nextCooldown);
