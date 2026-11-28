@@ -18,7 +18,7 @@ async function main() {
   }
   const claimAmountInput = process.env.CLAIM_AMOUNT_ETH || "0.001";
   const cooldownInput = process.env.COOLDOWN_SECONDS || "86400";
-  if (!/^\d+(\.\d+)?$/.test(claimAmountInput) || Number(claimAmountInput) <= 0) {
+  if (!/^\d+(\.\d+)?$/.test(claimAmountInput) || !Number.isFinite(Number(claimAmountInput)) || Number(claimAmountInput) <= 0 || (claimAmountInput.split(".")[1] || "").length > 18) {
     throw new Error("CLAIM_AMOUNT_ETH must be a positive decimal amount.");
   }
   if (!/^\d+$/.test(cooldownInput)) {
