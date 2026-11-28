@@ -4,7 +4,8 @@ A compact EVM testnet faucet project built with Hardhat 3.
 
 ## Features
 - Configurable claim amount
-- Per-address cooldown
+- First claim is available immediately; subsequent claims are protected by a per-address cooldown
+- Overflow-safe cooldown arithmetic
 - Owner-controlled settings and emergency withdrawal
 - Receives native testnet ETH directly
 - No private key is stored in the repository
