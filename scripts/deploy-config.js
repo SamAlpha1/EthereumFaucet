@@ -2,7 +2,7 @@ export function validateRpcUrl(value) {
   if (typeof value !== "string" || value.length === 0 || value.trim().length === 0) {
     throw new Error("RPC_URL is required; refusing to deploy against the implicit localhost fallback.");
   }
-  if (/\\s/.test(value)) {
+  if (/\s/.test(value)) {
     throw new Error("RPC_URL must not contain whitespace.");
   }
 
