@@ -1,7 +1,21 @@
 import hre from "hardhat";
 
 async function main() {
+  if (!process.env.RPC_URL?.trim()) {
+    throw new Error("RPC_URL is required; refusing to deploy against the implicit localhost fallback.");
+  }
+  if (!/^0x[a-fA-F0-9]{64}$/.test(process.env.PRIVATE_KEY || "")) {
+    throw new Error("PRIVATE_KEY must be a 32-byte 0x-prefixed hex value.");
+  }
+  const expectedChainId = Number(process.env.CHAIN_ID || "11155111");
+  if (!Number.isSafeInteger(expectedChainId) || expectedChainId <= 0) {
+    throw new Error("CHAIN_ID must be a positive safe integer.");
+  }
   const { ethers } = await hre.network.create();
+  const network = await ethers.provider.getNetwork();
+  if (network.chainId !== BigInt(expectedChainId)) {
+    throw new Error(`Connected chain ID ${network.chainId} does not match expected CHAIN_ID ${expectedChainId}.`);
+  }
   const claimAmountInput = process.env.CLAIM_AMOUNT_ETH || "0.001";
   const cooldownInput = process.env.COOLDOWN_SECONDS || "86400";
   if (!/^\d+(\.\d+)?$/.test(claimAmountInput) || Number(claimAmountInput) <= 0) {
