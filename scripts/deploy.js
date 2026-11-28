@@ -1,9 +1,8 @@
 import hre from "hardhat";
+import { validateRpcUrl } from "./deploy-config.js";
 
 async function main() {
-  if (!process.env.RPC_URL?.trim()) {
-    throw new Error("RPC_URL is required; refusing to deploy against the implicit localhost fallback.");
-  }
+  validateRpcUrl(process.env.RPC_URL);
   if (!/^0x[a-fA-F0-9]{64}$/.test(process.env.PRIVATE_KEY || "")) {
     throw new Error("PRIVATE_KEY must be a 32-byte 0x-prefixed hex value.");
   }
