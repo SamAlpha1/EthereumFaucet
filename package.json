@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "compile": "hardhat build",
-    "deploy": "hardhat run scripts/deploy.js --network testnet"
+    "deploy": "hardhat run scripts/deploy.js --network testnet",
+    "test": "node --test"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-ethers": "4.2.3",
