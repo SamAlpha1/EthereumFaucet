@@ -19,6 +19,8 @@ test("rejects credentials, fragments, whitespace, and invalid ports", () => {
     "https://user:secret@rpc.example",
     "https://rpc.example/path#fragment",
     "https://bad host/rpc",
+    "https://rpc.example/path with space",
+    "https://rpc.example/?token=bad value",
     "https://rpc.example:0",
     "https://rpc.example:65536",
   ]) {
